@@ -28,7 +28,7 @@ export default function Register() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [showPass, setShowPass] = useState(false);
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState<{ linked: boolean } | null>(null);
 
   const validateField = (field: string, value: string) => {
     switch (field) {
@@ -97,7 +97,7 @@ export default function Register() {
         toast.error(data.error ?? "Error al registrarse");
         return;
       }
-      setDone(true);
+      setDone({ linked: data.linked });
     } catch {
       toast.error("Error de conexión. Intentá de nuevo.");
     } finally {
@@ -113,12 +113,14 @@ export default function Register() {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h2 className="text-xl font-bold text-gray-900">¡Solicitud recibida!</h2>
+        <h2 className="text-xl font-bold text-gray-900">{done.linked ? "¡Cuenta creada!" : "¡Solicitud recibida!"}</h2>
         <p className="text-sm text-gray-600 leading-relaxed">
-          Tu cuenta está pendiente de aprobación. Nuestro equipo la revisará y te notificará cuando esté activa.
+          {done.linked
+            ? "Tu cuenta ya está activa. Iniciá sesión para empezar a comprar."
+            : "Tu cuenta está pendiente de aprobación. Nuestro equipo la revisará y te notificará cuando esté activa."}
         </p>
         <Link href="/login" className="inline-block text-sm text-[#8B0000] font-semibold hover:underline">
-          Volver al inicio de sesión
+          {done.linked ? "Iniciar sesión" : "Volver al inicio de sesión"}
         </Link>
       </div>
     );

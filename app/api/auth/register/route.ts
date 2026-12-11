@@ -57,7 +57,8 @@ export async function POST(req: NextRequest) {
       passwordHash,
       name: name.trim(),
       role: "CLIENT",
-      status: "PENDING",
+      // CUIT found in Sistel = existing customer, no manual approval needed
+      status: sistelId !== null ? "ACTIVE" : "PENDING",
       taxId: normalizedTaxId,
       sistelId,
     });
