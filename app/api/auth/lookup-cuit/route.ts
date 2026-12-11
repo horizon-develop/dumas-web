@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
 
   try {
     const res = await sistelGet<SistelCliente>(
-      "clientes",
+      "dum_clientes",
       { CUIT: formatCuit(digits) },
       { nocache: true }
     );

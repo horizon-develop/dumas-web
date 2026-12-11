@@ -42,7 +42,7 @@ export default async function MiCuentaPage() {
   let deudas: SistelDeuda[] = [];
 
   if (user.sistelId) {
-    const deudasRes = await sistelGet<SistelDeuda>("deudas", { IDCLiente: String(user.sistelId) }, { nocache: true }).catch(() => null);
+    const deudasRes = await sistelGet<SistelDeuda>("dum_deudas", { IDCLiente: String(user.sistelId) }, { nocache: true }).catch(() => null);
     if (deudasRes) {
       deudas = deudasRes.data;
     }

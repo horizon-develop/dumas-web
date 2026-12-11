@@ -23,7 +23,7 @@ const getProductImage = cache(async (sku: string) =>
 
 async function fetchProductBySku(sku: string): Promise<SistelArticulo | null> {
   const base = { page: "1", limit: String(SISTEL_LIMIT) };
-  const first = await sistelGetPaginated<SistelArticulo>("productos", base);
+  const first = await sistelGetPaginated<SistelArticulo>("dum_productos", base);
   const { totalPages } = first.pagination;
 
   const found = first.data.find((p) => p.Codigo === sku);
@@ -32,7 +32,7 @@ async function fetchProductBySku(sku: string): Promise<SistelArticulo | null> {
   if (totalPages > 1) {
     const rest = await Promise.all(
       Array.from({ length: totalPages - 1 }, (_, i) =>
-        sistelGetPaginated<SistelArticulo>("productos", {
+        sistelGetPaginated<SistelArticulo>("dum_productos", {
           ...base,
           page: String(i + 2),
         }).then((r) => r.data)

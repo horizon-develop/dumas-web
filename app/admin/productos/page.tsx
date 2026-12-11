@@ -19,14 +19,14 @@ async function fetchAllSistelProducts(rubro?: string): Promise<SistelArticulo[]>
   const base: Record<string, string> = { page: "1", limit: String(SISTEL_LIMIT) };
   if (rubro) base.rubro = rubro;
 
-  const first = await sistelGetPaginated<SistelArticulo>("productos", base);
+  const first = await sistelGetPaginated<SistelArticulo>("dum_productos", base);
   const { totalPages } = first.pagination;
 
   if (totalPages <= 1) return first.data;
 
   const rest = await Promise.all(
     Array.from({ length: totalPages - 1 }, (_, i) =>
-      sistelGetPaginated<SistelArticulo>("productos", {
+      sistelGetPaginated<SistelArticulo>("dum_productos", {
         ...base,
         page: String(i + 2),
       }).then((r) => r.data)
@@ -70,7 +70,7 @@ async function getProducts(sp: SearchParams) {
   };
   if (sp.rubro) params.rubro = sp.rubro;
 
-  const sistelRes = await sistelGetPaginated<SistelArticulo>("productos", params).catch(() => null);
+  const sistelRes = await sistelGetPaginated<SistelArticulo>("dum_productos", params).catch(() => null);
   if (!sistelRes) return null;
 
   const skus = sistelRes.data.map((p) => p.Codigo).filter(Boolean);

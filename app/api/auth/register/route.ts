@@ -15,7 +15,7 @@ function formatCuit(digits: string): string {
 }
 
 async function findSistelIdByCuit(cuit: string): Promise<number | null> {
-  const res = await sistelGet<SistelCliente>("clientes", { CUIT: formatCuit(cuit) }, { nocache: true });
+  const res = await sistelGet<SistelCliente>("dum_clientes", { CUIT: formatCuit(cuit) }, { nocache: true });
   return res.data[0]?.ID ?? null;
 }
 

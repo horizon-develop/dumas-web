@@ -20,7 +20,7 @@ No test suite is configured.
 Fill `.env.local`:
 
 ```
-SISTEL_URL=http://asp12.selfip.net:2932
+SISTEL_URL=https://api2.stanet.com.ar:2933
 SISTEL_USER=
 SISTEL_PASS=
 

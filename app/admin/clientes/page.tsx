@@ -15,12 +15,12 @@ interface SearchParams {
 
 async function fetchAllSistelClientes(): Promise<SistelCliente[]> {
   const base = { page: "1", limit: String(SISTEL_LIMIT) };
-  const first = await sistelGetPaginated<SistelCliente>("clientes", base);
+  const first = await sistelGetPaginated<SistelCliente>("dum_clientes", base);
   const { totalPages } = first.pagination;
   if (totalPages <= 1) return first.data;
   const rest = await Promise.all(
     Array.from({ length: totalPages - 1 }, (_, i) =>
-      sistelGetPaginated<SistelCliente>("clientes", {
+      sistelGetPaginated<SistelCliente>("dum_clientes", {
         ...base,
         page: String(i + 2),
       }).then((r) => r.data)
@@ -68,7 +68,7 @@ export default async function AdminClientesPage({
     }
   } else {
     try {
-      const res = await sistelGetPaginated<SistelCliente>("clientes", {
+      const res = await sistelGetPaginated<SistelCliente>("dum_clientes", {
         page: sp.page ?? "1",
         limit: String(SISTEL_LIMIT),
       });
